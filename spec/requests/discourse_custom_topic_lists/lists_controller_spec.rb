@@ -64,8 +64,8 @@ RSpec.describe DiscourseCustomTopicLists::ListsController do
     )
   end
 
-  describe "GET /list/custom-topic-list.rss" do
-    it "should return a list of custom topic lists same as `/filter`" do
+  describe "#lists_feed" do
+    it "returns a list of custom topic lists same as `/filter`" do
       get "/lists/arts-and-media.rss"
       expect(response.status).to eq(200)
       expect(response.media_type).to eq("application/rss+xml")
@@ -101,7 +101,7 @@ RSpec.describe DiscourseCustomTopicLists::ListsController do
       expect(response.body).to eq(expected_rss)
     end
 
-    it "should fail to get a private custom topic list" do
+    it "fails to get a private custom topic list" do
       get "/lists/some-long-path-for-questions.rss"
       expect(response.status).to eq(404)
     end

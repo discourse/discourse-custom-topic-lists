@@ -67,7 +67,8 @@ RSpec.describe "Custom Topic Lists | custom lists access" do
   describe "with plugin enabled" do
     context "as an admin" do
       before { sign_in(admin) }
-      it "should be able to access custom topic lists in the dropdown" do
+
+      it "is able to access custom topic lists in the dropdown" do
         visit "/"
         expect(page).to have_selector(".list-drop")
 
@@ -84,7 +85,7 @@ RSpec.describe "Custom Topic Lists | custom lists access" do
         expect(page).to have_text(topic1.title)
       end
 
-      it "should be able to access custom topic lists in the sidebar" do
+      it "is able to access custom topic lists in the sidebar" do
         visit "/"
 
         list = find("div[data-section-name='custom-topic-lists']")
@@ -97,7 +98,7 @@ RSpec.describe "Custom Topic Lists | custom lists access" do
         expect(page).to have_text(topic1.title)
       end
 
-      it "should be able to see topic banner in custom topic list" do
+      it "is able to see topic banner in custom topic list" do
         visit "/"
 
         find("li[data-list-item-name='Arts and Media']").click
@@ -109,14 +110,14 @@ RSpec.describe "Custom Topic Lists | custom lists access" do
         expect(page).to have_text(category_banner_label)
       end
 
-      it "should not be able to see custom topic lists that are not shown in sidebar" do
+      it "is not able to see custom topic lists that are not shown in sidebar" do
         visit "/"
         expect(page).to have_text("New questions")
         expect(page).to have_text("Arts and Media")
         expect(page).not_to have_text("Will not be shown in sidebar")
       end
 
-      it "should not be able to see custom topic lists that are not shown in dropdown" do
+      it "is not able to see custom topic lists that are not shown in dropdown" do
         visit "/"
         expect(page).to have_selector(".list-drop")
         find("div[data-section-name='custom-topic-lists']").find(".btn").click # close sidebar
@@ -126,7 +127,7 @@ RSpec.describe "Custom Topic Lists | custom lists access" do
         expect(page).not_to have_text("Will not be shown in dropdown")
       end
 
-      it "should be able to bulk select topics in custom topic lists" do
+      it "is able to bulk select topics in custom topic lists" do
         visit "/"
         find("li[data-list-item-name='Arts and Media']").click
         expect(page).to have_css(".bulk-select")
@@ -135,7 +136,8 @@ RSpec.describe "Custom Topic Lists | custom lists access" do
 
     context "as a non-admin" do
       before { sign_in(user) }
-      it "should not be able to access custom topic lists in the dropdown" do
+
+      it "is not able to access custom topic lists in the dropdown" do
         visit "/"
         expect(page).to have_selector(".list-drop")
         find(".list-drop").click
@@ -145,7 +147,7 @@ RSpec.describe "Custom Topic Lists | custom lists access" do
     end
 
     context "as a non-logged-in user" do
-      it "should be able to see custom topic lists dropdown" do
+      it "is able to see custom topic lists dropdown" do
         visit "/"
         expect(page).to have_selector(".list-drop")
       end
